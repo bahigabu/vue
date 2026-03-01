@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>MiniVue Router Fetch</title>
+  </head>
+  <body>
+    <a href="#/">首頁</a>
+    <a href="#/about">關於</a>
+
+    
+
+    <div id="app">
+      <h1 v-text="title"></h1>
+      <button v-on:click="changeTitle">改變標題</button>
+      <p v-text="message"></p>      
+    </div>
+    
+    <div id="view"></div>
+
+
+    <script src="mini-vue.js"></script>
+
+    <script>
+      new MiniVue({
+        el: "#app",
+
+        data: {
+          title: "MiniVue 外部頁面範例",
+          message: "這是一個迷你 Vue 框架",
+        },
+
+        methods: {
+          changeTitle() {
+            this.title = "標題已更新🔥";
+            this.message = "資料也更新了";
+          },
+        },
+
+        // 路由改成外部 HTML 檔案
+        routes: {
+          "/": "pages/home.html",
+          "/about": "pages/about.html",
+        },
+      });
+    </script>
+  </body>
+</html>
